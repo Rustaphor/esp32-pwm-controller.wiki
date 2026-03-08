@@ -1,1 +1,2 @@
-Welcome to the esp32-pwm-controller wiki!
+
+Добро пожаловать в раздел справочной документации (Wiki) проекта **esp32-pwm-controller**
