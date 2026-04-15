@@ -10,28 +10,39 @@ ESP-IDF Toolchain содержит образы [Docker][1]. В официаль
 > Компания _Espressif_ регулярно обновляет образ ESP-IDF в докере. В образ также включены утилиты `git`, `wget`, `curl`, `ruby` и `zip`.
 
 
-## 1. Сборка test-app в Docker под хост Linux
+## 1. Конфигурирование test-app в Docker под хост Linux
 
-Требуется перейти в директорию тестового приложения `./test/app`, вручную удалить директорию `build`, если такова имеется.
+> [!IMPORTANT]
+> Удалите вручную поддиректорию `test-app/build`, если имеется.
 
-1. Сначала требуется сконфигурировать таргетовую платформу `linux`. Для этого требуется зайти в интерактивный режим.
+1. Рекомендуется во избежании багов полностью очистить директорию сборки, если были раннии компиляции, например, командой:
 
-> [!NOTE]
-> Запустить интерактивный режиме docker-контейнера можно добавить ключ `-i`, далее работать, как в привычной командной строке Linux, например:
-> ```
-> docker run --rm -v ./..:/home/myproj -w /home/myproj/test-app -e HOME=/tmp -it espressif/idf
-> ```
-> или с помощью Docker Compose
-> ```
-> docker compose run default
-> ```
+```
+docker run --rm -v .:/home/myproj -w /home/myproj/test-app -e HOME=/tmp -t espressif/idf idf.py fullclean
+```
 
 > [!TIP]
-> Удалить директорию `./build`, можно командой
-> `idf.py fullclean` (также через docker composer: `docker compose run idf.py fullclean`)
+> Полную очистку можно выполнить и без docker, командой `idf.py fullclean`.
 
+2. Сперва требуется сконфигурировать таргетовую платформу `linux`. Для этого необходимо зайти в интерактивный режим контейнера командой:
 
-2. После того, как попали в консоль выполнить команду конфигурации:
+```
+docker run --rm -v .:/home/myproj -w /home/myproj/test-app -e HOME=/tmp -it espressif/idf
+```
+
+> [!TIP]
+> Интерактивный режим docker-контейнера запускается с ключом `-i`. Этот режим позволяет работать, как в привычной командной строке Linux.
+
+или командой *Docker Compose*:
+
+```
+docker compose run default
+```
+
+и далее (в контейнере докера) перейти в каталог тест-приложения `cd ./test-app`.
+
+После того, как попали в консоль и находитесь в поддиректории `/test-app`, выполнить команду конфигурация:
+
 ```
 idf.py --preview set-target linux
 ```
@@ -42,11 +53,13 @@ idf.py --preview set-target linux
 Тестовое приложение собирается обычным способом, если из интерактивного режима `idf.py build` или _docker_-командой:
 
 ```
-docker run --rm -v ./..:/home/myproj -w /home/myproj/test-app -e HOME=/tmp espressif/idf idf.py build
+docker run --rm -v .:/home/myproj -w /home/myproj/test-app -e HOME=/tmp espressif/idf idf.py build
 ```
+
 или через _Docker Composer_:
+
 ```
-docker compose run build
+docker compose run test_build
 ```
 
 
@@ -54,20 +67,30 @@ docker compose run build
 
 Тестовое приложение можно запустить несколькими способами:
 
-1. Через _Docker_:
+Через _Docker_:
+
 ```
-docker run --rm -v ./..:/home/myproj -w /home/myproj/test-app -e HOME=/tmp espressif/idf idf.py monitor
+docker run --rm -v .:/home/myproj -w /home/myproj/test-app -e HOME=/tmp espressif/idf idf.py monitor
 ```
+
 или _Docker Composer_:
+
 ```
 docker compose run test
 ```
 
-2. Вручную
-Выполнить команду из интерактивного режима docker-контейнера
+или из интерактивного режима docker-контейнера
+
 ```
 ./build/unit_test_app.elf
 ```
+
+либо 
+
+```
+idf.py monitor
+```
+
 
 
 

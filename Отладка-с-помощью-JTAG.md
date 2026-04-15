@@ -95,6 +95,9 @@ Info : [esp32.cpu1] Reset cause (14) - (CPU1 reset by CPU0)
 > В статье [Debug Your Project][1] официальной документации _Espressif_ подробно описан процесс отладки и все дополнительные настройки настройки.
 
 
+> [!TIP]
+> **Flashing via JTAG**. В _ESP-IDF_ предусмотрена возможность загрузки прошивки посредством тогоже самого JTAG-отладчика (программатора), что по факту гораздо быстрее _UART_. Подробно об этом в официальной документации в [статье Upload Application][9]. 
+
 
 [1]: https://docs.espressif.com/projects/vscode-esp-idf-extension/en/latest/debugproject.html "Debug Your Project"
 [2]: https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/jtag-debugging/index.html "JTAG Debugging"
@@ -104,3 +107,4 @@ Info : [esp32.cpu1] Reset cause (14) - (CPU1 reset by CPU0)
 [6]: https://github.com/espressif/esp-win-usb-drivers/releases "ESP Prog Driver"
 [7]: https://learn.microsoft.com/en-us/previous-versions/windows/drivers/ifs/using-an-inf-file-to-install-a-file-system-filter-driver#right-click-install "Install inf-driver"
 [8]: https://zadig.akeo.ie/ "Zadig Tool: USB driver installation made easy"
+[9]: https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/jtag-debugging/index.html#upload-application-for-debugging "Upload Application via JTAG"
